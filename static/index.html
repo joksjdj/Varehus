@@ -23,6 +23,7 @@
             </div>
         </footer>
     </main>
+    
 </body>
 <style>
 html, body {
@@ -94,4 +95,40 @@ button {
     border: none;
 }
 </style>
+<script defer>
+async function fetchWarehouses() {
+    
+    let warehouses;
+    await fetch('/warehouses')
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            warehouses = data;
+        })
+        .catch(error => {
+            console.error('Error fetching data:', error);
+        });
+
+    const warehouseList = document.getElementById('warehouseList');
+    for (const warehouse of warehouses) {
+        warehouseList.innerHTML += `
+           <div style="border: solid black; box-sizing: border-box; width: 100%;">
+                <div>
+                    <h2>${warehouse[1]}, ${warehouse[2]}, ${warehouse[3]}</h2>
+                </div>
+                <div>
+                    <p>
+                        Storage Type: ${warehouse[4]} | 
+                        Size: ${warehouse[5]}m2 | 
+                        Available Space: ${warehouse[6] ? 'Yes' : 'No'}
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
+}
+
+fetchWarehouses();
+</script>
 </html>
